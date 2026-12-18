@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
-const DELAY = 4000; // how long each photo stays, in milliseconds
+const DELAY = 3500; // how long each photo stays, in milliseconds
 
 // One slide. Three kinds:
 //   screen: a website screenshot inside a browser window
@@ -43,25 +43,19 @@ function Slide({ slide, project }) {
 export default function Slideshow({ project }) {
   const slides = project.slides;
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
   const count = slides.length;
 
-  // Move to the next photo every few seconds (stops while the mouse is over it)
+  // Move to the next photo every few seconds, all the time
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (count < 2 || paused || reduceMotion) return;
+    if (count < 2) return;
     const timer = setTimeout(() => setCurrent((c) => (c + 1) % count), DELAY);
     return () => clearTimeout(timer);
-  }, [current, paused, count]);
+  }, [current, count]);
 
   const go = (step) => setCurrent((current + step + count) % count);
 
   return (
-    <div
-      className="slideshow"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <div className="slideshow">
       <div className="slides">
         {slides.map((slide, i) => (
           <div
@@ -92,7 +86,7 @@ export default function Slideshow({ project }) {
               >
                 {/* The fill bar shows how long until the next photo */}
                 {i === current && (
-                  <span className={paused ? "fill paused" : "fill"} style={{ animationDuration: `${DELAY}ms` }} />
+                  <span className="fill" style={{ animationDuration: `${DELAY}ms` }} />
                 )}
               </button>
             ))}

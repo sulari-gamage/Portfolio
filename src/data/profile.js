@@ -28,7 +28,7 @@ export const profile = {
 
 // The numbers shown under the hero
 export const stats = [
-  { value: "3.42", label: "GPA", note: "out of 4.00" },
+  { value: "3.42", label: "CGPA", note: "out of 4.00" },
   { value: "7", label: "Projects", note: "web, mobile, AI & IoT" },
   { value: "20+", label: "Technologies", note: "languages, frameworks & tools" },
   { value: "5", label: "Certifications", note: "Coursera & CODL" },
@@ -44,7 +44,7 @@ export const education = [
     subtitle: "BSc (Hons.) in Information Technology",
     note: "3rd year · still learning",
     big: "3.42",
-    bigLabel: "GPA / 4.00",
+    bigLabel: "CGPA / 4.00",
   },
   {
     icon: LuFlaskConical,

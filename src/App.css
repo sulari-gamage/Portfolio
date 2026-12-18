@@ -662,7 +662,7 @@
 
 .edu-big strong {
   font-family: var(--font-head);
-  font-size: 3rem;
+  font-size: 2.1rem;
   font-weight: 800;
   line-height: 1;
 }
@@ -1089,10 +1089,6 @@
   animation: dotFill linear forwards;
 }
 
-.slide-dot .fill.paused {
-  animation-play-state: paused;
-}
-
 @keyframes dotFill {
   from {
     transform: scaleX(0);
@@ -1109,6 +1105,63 @@
   padding: 0.2rem 0.7rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Moving images inside the active slide ---------- */
+
+/* Screenshots and photos slowly zoom and drift (the "Ken Burns" effect) */
+.slide.active .screen-area img,
+.slide.active .photo-main {
+  animation: kenBurns 7s ease-out both;
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08) translate(-1.5%, -1%);
+  }
+}
+
+/* The browser label types in */
+.slide.active .browser-bar p {
+  animation: labelIn 0.6s ease both;
+}
+
+@keyframes labelIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+/* Phones rise in one after another, then gently float */
+.slide.active .phone {
+  animation:
+    phoneIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both,
+    phoneFloat 3s ease-in-out 0.7s infinite alternate;
+}
+
+.slide.active .phone:nth-child(2) {
+  animation-delay: 0.12s, 0.82s;
+}
+
+.slide.active .phone:nth-child(3) {
+  animation-delay: 0.24s, 0.94s;
+}
+
+@keyframes phoneIn {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+@keyframes phoneFloat {
+  to {
+    translate: 0 -8px;
+  }
 }
 
 /* A phone screenshot */
@@ -1535,7 +1588,7 @@
   }
 
   .edu-big strong {
-    font-size: 2.4rem;
+    font-size: 1.8rem;
   }
 
   .tab-arrows {
