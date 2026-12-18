@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <p>
-        © {year} {profile.name}. Built with React &amp; Vite.
+        © {year} {profile.name} · Designed &amp; built with React and Vite
       </p>
     </footer>
   );
