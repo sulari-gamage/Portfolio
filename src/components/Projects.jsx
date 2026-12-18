@@ -1,46 +1,46 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuChevronLeft, LuChevronRight, LuExternalLink } from "react-icons/lu";
 import { FaGithub } from "react-icons/fa6";
 import SectionHeader from "./SectionHeader";
+import Slideshow from "./Slideshow";
 import { projects } from "../data/projects";
 
-// The big picture at the top of a project: a screenshot, or a coloured placeholder
+// The big picture at the top of a project: a slideshow of its photos,
+// or a coloured placeholder when there are no photos yet
 function ProjectVisual({ project }) {
-  const Icon = project.icon;
-
-  // Mobile apps: show phone screenshots side by side
-  if (project.phones && project.phones.length > 0) {
-    return (
-      <div className="phones" style={{ background: project.gradient }}>
-        {project.phones.map((src, i) => (
-          <img key={src} src={src} alt={`${project.title} screen ${i + 1}`} className="phone" loading="lazy" />
-        ))}
-      </div>
-    );
+  if (project.slides && project.slides.length > 0) {
+    return <Slideshow key={project.title} project={project} />;
   }
 
-  const slug = project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const Icon = project.icon;
   return (
     <div className="browser">
       <div className="browser-bar">
         <span /><span /><span />
-        <p>{slug}</p>
+        <p>{project.title.toLowerCase()}</p>
       </div>
-      {project.image ? (
-        <img src={project.image} alt={`${project.title} screenshot`} className="browser-img" loading="lazy" />
-      ) : (
-        <div className="browser-art" style={{ background: project.gradient }}>
-          <Icon className="art-icon" />
-          <strong>{project.title}</strong>
-          <span>{project.kind}</span>
-        </div>
-      )}
+      <div className="browser-art" style={{ background: project.gradient }}>
+        <Icon className="art-icon" />
+        <strong>{project.title}</strong>
+        <span>{project.kind}</span>
+        <em>Screenshots coming soon</em>
+      </div>
     </div>
   );
 }
 
 export default function Projects() {
   const [index, setIndex] = useState(0);
+  const tabsRef = useRef(null);
+
+  // Slide the tab row sideways so the selected tab is always visible
+  useEffect(() => {
+    const row = tabsRef.current;
+    const tab = row?.children[index];
+    if (tab) {
+      row.scrollTo({ left: tab.offsetLeft - row.clientWidth / 2 + tab.clientWidth / 2, behavior: "smooth" });
+    }
+  }, [index]);
   const project = projects[index];
   const count = projects.length;
 
@@ -57,7 +57,7 @@ export default function Projects() {
         />
 
         <div className="project-tabs reveal">
-          <div className="tabs-scroll">
+          <div className="tabs-scroll" ref={tabsRef}>
             {projects.map((p, i) => (
               <button
                 key={p.title}

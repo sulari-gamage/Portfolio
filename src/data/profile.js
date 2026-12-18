@@ -29,7 +29,7 @@ export const profile = {
 // The numbers shown under the hero
 export const stats = [
   { value: "3.42", label: "GPA", note: "out of 4.00" },
-  { value: "6", label: "Projects", note: "web, mobile, AI & IoT" },
+  { value: "7", label: "Projects", note: "web, mobile, AI & IoT" },
   { value: "20+", label: "Technologies", note: "languages, frameworks & tools" },
   { value: "5", label: "Certifications", note: "Coursera & CODL" },
 ];
