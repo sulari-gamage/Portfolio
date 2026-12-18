@@ -137,8 +137,8 @@ export const projects = [
       photo("/projects/cinenest-trailer.jpg"),
     ],
     github: "",
-    live: "",
-    liveLabel: "",
+    live: "https://film-searcher-film-searcher.vercel.app",
+    liveLabel: "Live demo",
     status: "",
   },
   {
