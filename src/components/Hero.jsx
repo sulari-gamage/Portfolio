@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { LuArrowRight, LuDownload, LuMapPin } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { profile, stats } from "../data/profile";
+import TypingText from "./TypingText";
 
 export default function Hero() {
   const initials = profile.name
@@ -48,7 +49,7 @@ export default function Hero() {
               {first} <span className="gradient-text">{rest.join(" ")}</span>
             </h1>
             <p className="hero-role">
-              <span className="accent">Aspiring</span> {profile.role}
+              <span className="accent shimmer">Aspiring</span> <TypingText words={profile.roles} />
             </p>
             <p className="hero-focus">{profile.focus}</p>
             <p className="hero-intro">{profile.intro}</p>

@@ -14,6 +14,8 @@ export const profile = {
   name: "Sulari Gamage",
   firstName: "Sulari",
   role: "Software Engineering Intern",
+  // Typed one after another after "Aspiring" at the top of the page
+  roles: ["Software Engineering Intern", "Full-Stack Developer", "Mobile App Developer", "UI/UX Designer"],
   focus: "Full-Stack · UI/UX · Problem Solving",
   location: "Colombo, Sri Lanka",
   email: "shamindigamage2@gmail.com",

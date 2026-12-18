@@ -228,11 +228,14 @@
 }
 
 /* ================= Navbar ================= */
+/* The strip behind the navbar is solid at the top and fades out below it,
+   so page content never shows above or through the bar while scrolling */
 .nav-wrap {
   position: sticky;
-  top: 14px;
+  top: 0;
   z-index: 50;
-  padding: 0 4%;
+  padding: 14px 4% 18px;
+  background: linear-gradient(to bottom, var(--bg) 70%, transparent);
 }
 
 .nav {
@@ -245,9 +248,7 @@
   gap: 1rem;
   padding: 0.6rem 0.7rem 0.6rem 1.5rem;
   border-radius: 999px;
-  background: var(--glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
 }
@@ -370,8 +371,60 @@
   font-weight: 700;
 }
 
+.hero-role {
+  min-height: 2.6em; /* room for two lines, so nothing jumps while typing */
+}
+
 .hero-role .accent {
   color: var(--accent);
+}
+
+/* "Aspiring": a light shine moves across the word */
+.hero-role .shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--accent) 0%,
+    var(--accent) 40%,
+    var(--accent-2) 50%,
+    var(--accent) 60%,
+    var(--accent) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+/* The typed role and its blinking cursor */
+.typing {
+  white-space: nowrap;
+}
+
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: caretBlink 1s steps(1) infinite;
+}
+
+@keyframes caretBlink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .hero-focus {
