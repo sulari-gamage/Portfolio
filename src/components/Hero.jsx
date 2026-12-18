@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { LuArrowRight, LuDownload, LuMapPin } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { profile, stats } from "../data/profile";
@@ -9,18 +10,34 @@ export default function Hero() {
     .join("");
   const [first, ...rest] = profile.name.split(" ");
 
+  // The photo's entrance animation starts only once the photo has loaded,
+  // so visitors never see it animate in as an empty circle
+  const photoRef = useRef(null);
+  const [loaded, setLoaded] = useState(!profile.photo);
+  useEffect(() => {
+    if (photoRef.current?.complete) setLoaded(true);
+  }, []);
+
   return (
     <section id="top" className="hero">
       <div className="container">
         <div className="hero-grid">
-          <div className="hero-visual reveal">
+          <div className={loaded ? "hero-visual loaded" : "hero-visual"}>
             <span className="ring ring-1" />
             <span className="ring ring-2" />
+            <span className="photo-glow" aria-hidden="true" />
             {profile.photo ? (
-              <img src={profile.photo} alt={profile.name} className="portrait" />
+              <img
+                ref={photoRef}
+                src={profile.photo}
+                alt={profile.name}
+                className="portrait"
+                onLoad={() => setLoaded(true)}
+              />
             ) : (
               <div className="portrait initials" aria-hidden="true">{initials}</div>
             )}
+            <span className="portrait-shine" aria-hidden="true" />
           </div>
 
           <div className="hero-text reveal">

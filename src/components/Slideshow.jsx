@@ -2,17 +2,25 @@ import { useEffect, useState } from "react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
 const DELAY = 3500; // how long each photo stays, in milliseconds
+const PHONE_DELAY = 2200; // how long each phone stays in the spotlight
 
 // One slide. Three kinds:
 //   screen: a website screenshot inside a browser window
-//   phones: 1 to 3 phone screenshots side by side
+//   phones: 1 to 3 phone screenshots side by side; one at a time is in the spotlight
 //   photo:  a real-life photo or poster, shown whole on a blurred copy of itself
-function Slide({ slide, project }) {
+function Slide({ slide, project, focus, onFocus }) {
   if (slide.type === "phones") {
     return (
       <div className="slide-phones" style={{ background: project.gradient }}>
-        {slide.srcs.map((src) => (
-          <img key={src} src={src} alt="" className="phone" loading="lazy" />
+        {slide.srcs.map((src, j) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            loading="lazy"
+            className={j === focus ? "phone focus" : "phone"}
+            onClick={() => onFocus(j)}
+          />
         ))}
       </div>
     );
@@ -42,17 +50,29 @@ function Slide({ slide, project }) {
 
 export default function Slideshow({ project }) {
   const slides = project.slides;
-  const [current, setCurrent] = useState(0);
-  const count = slides.length;
 
-  // Move to the next photo every few seconds, all the time
+  // Every phone screen is its own step, so the slideshow spotlights them one by one.
+  // Other slides are one step each.
+  const steps = slides.flatMap((slide, i) =>
+    slide.type === "phones"
+      ? slide.srcs.map((_, j) => ({ slide: i, focus: j }))
+      : [{ slide: i, focus: null }]
+  );
+  const [current, setCurrent] = useState(0);
+  const count = steps.length;
+  const step = steps[current];
+  const delay = step.focus === null ? DELAY : PHONE_DELAY;
+
+  // Move to the next step after a few seconds, all the time
   useEffect(() => {
     if (count < 2) return;
-    const timer = setTimeout(() => setCurrent((c) => (c + 1) % count), DELAY);
+    const timer = setTimeout(() => setCurrent((c) => (c + 1) % count), delay);
     return () => clearTimeout(timer);
-  }, [current, count]);
+  }, [current, count, delay]);
 
-  const go = (step) => setCurrent((current + step + count) % count);
+  const go = (by) => setCurrent((current + by + count) % count);
+  const focusPhone = (slideIndex, phoneIndex) =>
+    setCurrent(steps.findIndex((s) => s.slide === slideIndex && s.focus === phoneIndex));
 
   return (
     <div className="slideshow">
@@ -60,10 +80,15 @@ export default function Slideshow({ project }) {
         {slides.map((slide, i) => (
           <div
             key={i}
-            className={i === current ? "slide active" : "slide"}
-            aria-hidden={i !== current}
+            className={i === step.slide ? "slide active" : "slide"}
+            aria-hidden={i !== step.slide}
           >
-            <Slide slide={slide} project={project} />
+            <Slide
+              slide={slide}
+              project={project}
+              focus={i === step.slide ? step.focus : null}
+              onFocus={(j) => focusPhone(i, j)}
+            />
           </div>
         ))}
       </div>
@@ -77,7 +102,7 @@ export default function Slideshow({ project }) {
             <LuChevronRight />
           </button>
           <div className="slide-dots">
-            {slides.map((_, i) => (
+            {steps.map((_, i) => (
               <button
                 key={i}
                 className={i === current ? "slide-dot active" : "slide-dot"}
@@ -86,7 +111,7 @@ export default function Slideshow({ project }) {
               >
                 {/* The fill bar shows how long until the next photo */}
                 {i === current && (
-                  <span className="fill" style={{ animationDuration: `${DELAY}ms` }} />
+                  <span key={current} className="fill" style={{ animationDuration: `${delay}ms` }} />
                 )}
               </button>
             ))}

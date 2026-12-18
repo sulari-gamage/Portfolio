@@ -1,12 +1,13 @@
 // All your personal details live here.
 // Edit this file to update the text on your site.
 import {
-  SiJavascript, SiC, SiPython, SiNextdotjs, SiReact, SiTailwindcss, SiHtml5,
-  SiSpringboot, SiMongodb, SiMysql, SiPostgresql, SiFigma, SiGit, SiGithub,
-  SiPostman, SiLinux, SiDocker, SiPrisma,
+  SiJavascript, SiTypescript, SiC, SiPython, SiNextdotjs, SiReact, SiTailwindcss,
+  SiHtml5, SiCss, SiExpo, SiNodedotjs, SiSpringboot, SiMongodb, SiMysql,
+  SiPostgresql, SiFirebase, SiTensorflow, SiRaspberrypi, SiArduino,
+  SiFigma, SiGit, SiGithub, SiPostman, SiLinux, SiDocker,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa6";
-import { TbApi, TbBrandVscode, TbBox } from "react-icons/tb";
+import { TbApi, TbBrandReactNative } from "react-icons/tb";
 import { LuGraduationCap, LuFlaskConical, LuBookOpen } from "react-icons/lu";
 
 export const profile = {
@@ -30,7 +31,7 @@ export const profile = {
 export const stats = [
   { value: "3.42", label: "CGPA", note: "out of 4.00" },
   { value: "7", label: "Projects", note: "web, mobile, AI & IoT" },
-  { value: "20+", label: "Technologies", note: "languages, frameworks & tools" },
+  { value: "25+", label: "Technologies", note: "languages, frameworks & tools" },
   { value: "5", label: "Certifications", note: "Coursera & CODL" },
 ];
 
@@ -72,27 +73,51 @@ export const skills = [
     items: [
       { name: "Java", icon: FaJava, color: "#e76f00" },
       { name: "JavaScript", icon: SiJavascript, color: "#e8c400" },
+      { name: "TypeScript", icon: SiTypescript, color: "#3178c6" },
       { name: "Python", icon: SiPython, color: "#3776ab" },
       { name: "C", icon: SiC, color: "#5c6bc0" },
     ],
   },
   {
-    group: "Web & Frameworks",
+    group: "Frontend",
     items: [
       { name: "React", icon: SiReact, color: "#149eca" },
       { name: "Next.js", icon: SiNextdotjs, color: "currentColor" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06b6d4" },
       { name: "HTML5", icon: SiHtml5, color: "#e34f26" },
-      { name: "Spring Boot", icon: SiSpringboot, color: "#6db33f" },
+      { name: "CSS3", icon: SiCss, color: "#1572b6" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06b6d4" },
     ],
   },
   {
-    group: "Databases",
+    group: "Mobile",
     items: [
-      { name: "MongoDB", icon: SiMongodb, color: "#47a248" },
-      { name: "MySQL", icon: SiMysql, color: "#00758f" },
+      { name: "React Native", icon: TbBrandReactNative, color: "#149eca" },
+      { name: "Expo", icon: SiExpo, color: "currentColor" },
+    ],
+  },
+  {
+    group: "Backend",
+    items: [
+      { name: "Spring Boot", icon: SiSpringboot, color: "#6db33f" },
+      { name: "Node.js", icon: SiNodedotjs, color: "#5fa04e" },
+      { name: "REST API", icon: TbApi, color: "#1d5fe0" },
+    ],
+  },
+  {
+    group: "Databases & Cloud",
+    items: [
       { name: "PostgreSQL", icon: SiPostgresql, color: "#4169e1" },
-      { name: "Prisma ORM", icon: SiPrisma, color: "currentColor" },
+      { name: "MySQL", icon: SiMysql, color: "#00758f" },
+      { name: "MongoDB", icon: SiMongodb, color: "#47a248" },
+      { name: "Firebase", icon: SiFirebase, color: "#ffca28" },
+    ],
+  },
+  {
+    group: "AI & Hardware",
+    items: [
+      { name: "TensorFlow", icon: SiTensorflow, color: "#ff6f00" },
+      { name: "Raspberry Pi", icon: SiRaspberrypi, color: "#c51a4a" },
+      { name: "Arduino", icon: SiArduino, color: "#00878f" },
     ],
   },
   {
@@ -100,18 +125,10 @@ export const skills = [
     items: [
       { name: "Git", icon: SiGit, color: "#f05032" },
       { name: "GitHub", icon: SiGithub, color: "currentColor" },
-      { name: "Figma", icon: SiFigma, color: "#f24e1e" },
-      { name: "Postman", icon: SiPostman, color: "#ff6c37" },
-      { name: "VS Code", icon: TbBrandVscode, color: "#007acc" },
       { name: "Docker", icon: SiDocker, color: "#2496ed" },
+      { name: "Postman", icon: SiPostman, color: "#ff6c37" },
+      { name: "Figma", icon: SiFigma, color: "#f24e1e" },
       { name: "Linux", icon: SiLinux, color: "currentColor" },
-    ],
-  },
-  {
-    group: "Concepts",
-    items: [
-      { name: "REST API", icon: TbApi, color: "#1d5fe0" },
-      { name: "OOP", icon: TbBox, color: "#1d5fe0" },
     ],
   },
 ];

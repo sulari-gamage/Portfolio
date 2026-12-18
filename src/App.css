@@ -358,7 +358,7 @@
 }
 
 .hero-text h1 {
-  font-size: clamp(3rem, 8vw, 5.4rem);
+  font-size: clamp(2.5rem, 6.5vw, 4.4rem);
   font-weight: 800;
   margin: 1.4rem 0 1rem;
   letter-spacing: -0.04em;
@@ -430,6 +430,19 @@
   animation: spin 40s linear infinite;
 }
 
+/* A small dot that travels around the dashed ring as it spins */
+.ring-1::before {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 12%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft), 0 0 14px var(--accent);
+}
+
 .ring-2 {
   inset: 7%;
   border: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
@@ -442,11 +455,129 @@
 }
 
 .portrait {
+  position: relative;
+  z-index: 1;
   width: 78%;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
   box-shadow: var(--shadow-strong);
+}
+
+/* ---------- Photo entrance animation (plays once, after the photo loads) ---------- */
+
+/* Hidden until the photo has loaded */
+.hero-visual:not(.loaded) .portrait,
+.hero-visual:not(.loaded) .ring {
+  opacity: 0;
+}
+
+/* 1. The inner ring grows out from the centre */
+.hero-visual.loaded .ring-2 {
+  animation: ringGrow 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes ringGrow {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+/* 2. The dashed ring shrinks in from outside, then keeps spinning */
+.hero-visual.loaded .ring-1 {
+  animation:
+    ringIn 1.1s ease-out 0.15s both,
+    spin 40s linear infinite;
+}
+
+@keyframes ringIn {
+  from {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+
+/* 3. The photo opens up from a small circle, coming into focus */
+.hero-visual.loaded .portrait {
+  animation: photoReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+@keyframes photoReveal {
+  from {
+    clip-path: circle(0% at 50% 50%);
+    filter: blur(12px) saturate(0.4);
+    scale: 1.15;
+  }
+  60% {
+    filter: blur(0) saturate(1);
+  }
+  to {
+    clip-path: circle(50% at 50% 50%);
+    scale: 1;
+  }
+}
+
+/* 4. A soft blue glow pulses out behind the photo */
+.photo-glow {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-visual.loaded .photo-glow {
+  animation: glowPulse 1.6s ease-out 0.9s both;
+}
+
+@keyframes glowPulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 70px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+/* 5. A light shine sweeps across the photo */
+.portrait-shine {
+  position: absolute;
+  z-index: 2;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.portrait-shine::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+.hero-visual.loaded .portrait-shine::after {
+  animation: shine 1.1s ease-in-out 1.3s both;
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* 6. Afterwards the photo gently floats */
+.hero-visual.loaded {
+  animation: floatPhoto 6s ease-in-out 2.4s infinite alternate;
+}
+
+@keyframes floatPhoto {
+  to {
+    translate: 0 -10px;
+  }
 }
 
 .portrait.initials {
@@ -988,8 +1119,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4%;
-  padding: 5% 4% 9%;
+  gap: 2%;
+  padding: 4% 4% 9%;
+  overflow: hidden;
 }
 
 /* Real-life photo or poster: shown whole, on a blurred copy of itself */
@@ -1164,34 +1296,52 @@
   }
 }
 
-/* A phone screenshot */
+/* A phone screenshot.
+   Sizes change with "height" (not a zoom/scale), so the browser always
+   draws the screenshot at its real size and it stays sharp. */
 .phone {
-  height: 88%;
+  position: relative;
+  height: 72%;
   width: auto;
+  margin-top: 8%;
   border-radius: 16px;
   border: 4px solid #0f1b33;
   box-shadow: 0 14px 30px rgba(10, 30, 80, 0.35);
-  transform: translateY(6%);
-  transition: transform 0.3s;
+  cursor: pointer;
+  opacity: 0.6;
+  filter: saturate(0.75);
+  transition:
+    height 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15),
+    margin 0.6s ease,
+    rotate 0.6s ease,
+    opacity 0.5s,
+    filter 0.5s,
+    box-shadow 0.5s;
 }
 
+/* Side phones lean outwards, like a fan */
+.phone:first-child:not(:only-child) {
+  rotate: -8deg;
+  transform-origin: bottom right;
+}
+
+.phone:last-child:not(:only-child) {
+  rotate: 8deg;
+  transform-origin: bottom left;
+}
+
+/* The phone in the spotlight: bigger, upright, bright and in front */
+.phone.focus,
 .phone:only-child {
-  height: 100%;
-  transform: none;
-}
-
-.phone:nth-child(2) {
-  height: 100%;
-  transform: none;
-  z-index: 1;
-}
-
-.project-card:hover .phone:nth-child(1) {
-  transform: translateY(2%) rotate(-3deg);
-}
-
-.project-card:hover .phone:nth-child(3) {
-  transform: translateY(2%) rotate(3deg);
+  z-index: 2;
+  height: 94%;
+  margin-top: 0;
+  rotate: 0deg;
+  opacity: 1;
+  filter: none;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.85),
+    0 22px 45px rgba(10, 30, 80, 0.5);
 }
 
 .project-body {
